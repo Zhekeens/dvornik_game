@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дворник после снегопада</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <div id="hud" class="hud hidden">
+      <div class="stat">
+        <span>Убрано</span>
+        <strong id="progress">0%</strong>
+        <div class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
+      </div>
+      <div class="stat">
+        <span>Соль</span>
+        <strong id="salt">0</strong>
+        <small id="boost">мешок +15 сек</small>
+      </div>
+      <div class="stat stat-time">
+        <span>Время</span>
+        <strong id="timer">120</strong>
+        <small id="goal">нужно 40%</small>
+      </div>
+    </div>
+
+    <div class="stage">
+    <canvas id="yard" width="384" height="288"></canvas>
+
+    <section id="end" class="overlay hidden">
+      <article class="result-card">
+        <header class="result-hero">
+          <p class="eyebrow" id="end-kicker">Смена сдана</p>
+          <div class="stars" id="end-stars" data-score="0" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="grade" id="end-grade">Не сдано</p>
+          <h2 id="end-title">Смена окончена</h2>
+          <p class="result-yard" id="end-yard"></p>
+          <div class="skyline" aria-hidden="true">
+            <i style="height: 46%"></i>
+            <i style="height: 70%"></i>
+            <i style="height: 56%"></i>
+            <i class="spire" style="height: 96%"></i>
+            <i class="gold" style="height: 86%"></i>
+            <i style="height: 92%"></i>
+            <i style="height: 74%"></i>
+            <i style="height: 64%"></i>
+            <i style="height: 42%"></i>
+          </div>
+        </header>
+        <div class="result-meter">
+          <div class="meter-top">
+            <span>Убрано снега</span>
+            <strong id="end-percent">0%</strong>
+          </div>
+          <div class="meter">
+            <div id="end-fill"></div>
+            <i id="end-mark"></i>
+          </div>
+          <small id="end-goal-note">цель 40%</small>
+        </div>
+        <dl class="result-stats">
+          <div><dt>Цель смены</dt><dd id="end-goal">40%</dd></div>
+          <div><dt>Время</dt><dd id="end-time">0 сек</dd></div>
+          <div><dt>Соль</dt><dd id="end-salt">0 мешков</dd></div>
+          <div><dt>Звание</dt><dd id="end-rank">Стажёр</dd></div>
+        </dl>
+        <p id="end-text"></p>
+        <ol class="rank-track" id="end-track"></ol>
+        <div class="end-actions">
+          <button id="next" class="hidden" type="button">Следующий двор</button>
+          <button id="again" type="button">Ещё раз этот двор</button>
+          <button id="to-menu" class="ghost" type="button">К выбору двора</button>
+        </div>
+      </article>
+    </section>
+    </div>
+  </main>
+  <section id="start" class="menu">
+    <img class="banner" src="banner.jpg" alt="Дворник Москвы">
+    <div class="menu-card">
+      <button id="play" type="button">Играть</button>
+      <div class="career" id="career"></div>
+    </div>
+  </section>
+  <audio id="music" src="dinastiya.mp3" loop preload="auto"></audio>
+  <script src="game.js"></script>
+</body>
+</html>
